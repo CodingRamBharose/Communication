@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speak Like a Pro: Daily Practice</title>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --ink: #1d1d1f; --muted: #6b6b70;
+    --line: #e6e4df; --accent: #2f5bea; --accent-soft: #e8eefe;
+    --good: #1f8a4c; --warn: #c2410c; --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141416; --card:#1e1e21; --ink:#f1f1f3; --muted:#a0a0a8;
+            --line:#2e2e33; --accent:#7c9bff; --accent-soft:#232a40; --good:#4ade80; --warn:#fb923c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         background:var(--bg); color:var(--ink); line-height:1.5; }
+  header { padding: 28px 20px 8px; max-width: 900px; margin: 0 auto; }
+  h1 { margin:0; font-size: 26px; letter-spacing:-0.02em; }
+  header p { margin:4px 0 0; color:var(--muted); }
+  nav { max-width:900px; margin: 16px auto 0; padding: 0 20px; display:flex; gap:6px; flex-wrap:wrap; }
+  nav button { border:1px solid var(--line); background:var(--card); color:var(--ink);
+               padding:8px 14px; border-radius:999px; cursor:pointer; font-size:14px; }
+  nav button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  main { max-width:900px; margin: 16px auto 60px; padding: 0 20px; }
+  section { display:none; } section.active { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+          padding:22px; margin-bottom:16px; }
+  .card h2 { margin:0 0 4px; font-size:18px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 14px; }
+  .big { font-size: 30px; font-weight:700; letter-spacing:-0.01em; margin: 6px 0; }
+  .say { color:var(--accent); font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .btn { border:1px solid var(--line); background:var(--card); color:var(--ink); padding:9px 14px;
+         border-radius:10px; cursor:pointer; font-size:14px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn:disabled { opacity:.5; cursor:not-allowed; }
+  .twister { font-size: 22px; font-weight:600; margin: 8px 0 14px; }
+  .pill { display:inline-block; padding:3px 10px; border-radius:999px; background:var(--accent-soft);
+          color:var(--accent); font-size:12px; font-weight:600; }
+  .timer { font-size: 64px; font-weight:700; font-variant-numeric: tabular-nums; margin: 6px 0; }
+  .timer.prep { color: var(--warn); } .timer.go { color: var(--good); }
+  .counter { font-size: 40px; font-weight:700; font-variant-numeric: tabular-nums; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:16px; }
+  .check { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .check:last-child { border-bottom:0; }
+  .check input { width:18px; height:18px; accent-color: var(--accent); }
+  .stat { font-size: 34px; font-weight:700; }
+  .muted { color:var(--muted); }
+  ol.steps { padding-left: 20px; } ol.steps li { margin: 8px 0; }
+  select { padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink); font-size:14px; }
+  audio { width:100%; margin-top:10px; }
+  .hint { font-size:13px; color:var(--muted); margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Speak Like a Pro</h1>
+  <p>Your daily English communication gym. Everything here is meant to be spoken out loud.</p>
+</header>
+
+<nav id="tabs">
+  <button data-tab="today" class="active">Today</button>
+  <button data-tab="words">Word of the Day</button>
+  <button data-tab="twisters">Tongue Twisters</button>
+  <button data-tab="speak">Impromptu Speaking</button>
+  <button data-tab="warmup">Warm-Up</button>
+</nav>
+
+<main>
+  <!-- TODAY -->
+  <section id="today" class="active">
+    <div class="grid">
+      <div class="card">
+        <h2>Current streak</h2>
+        <p class="sub">Days in a row with all tasks checked</p>
+        <div class="stat" id="streak">0</div>
+        <div class="muted" id="totalDays"></div>
+      </div>
+      <div class="card">
+        <h2>Today's focus</h2>
+        <p class="sub" id="todayDate"></p>
+        <div id="focus" style="font-weight:600"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Daily checklist</h2>
+      <p class="sub">Tick each one as you finish. Saved in this browser automatically.</p>
+      <div id="checklist"></div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="words">
+    <div class="card">
+      <span class="pill" id="wordTag">Word</span>
+      <div class="big" id="wordText"></div>
+      <div class="say" id="wordSay"></div>
+      <p id="wordMeaning" style="margin:10px 0 4px"></p>
+      <p class="muted" id="wordExample" style="font-style:italic;margin:0 0 16px"></p>
+      <div class="row">
+        <button class="btn primary" id="wordSpeak">🔊 Hear it</button>
+        <button class="btn" id="wordNext">Next word →</button>
+      </div>
+      <ol class="steps">
+        <li>Say the word 5 times with the stress on the CAPITAL syllable.</li>
+        <li>Make <b>2 sentences of your own</b> out loud.</li>
+        <li>Use it today in your impromptu talk or a real conversation.</li>
+        <li>Add it to <code>05_Vocabulary/My_Word_Bank.md</code>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- TWISTERS -->
+  <section id="twisters">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Tongue twister</h2>
+        <select id="twLevel">
+          <option value="1">Level 1: Warm-up</option>
+          <option value="2">Level 2: Control</option>
+          <option value="3">Level 3: Sounds</option>
+          <option value="4">Level 4: Speed</option>
+          <option value="5">Level 5: Master</option>
+        </select>
+      </div>
+      <div class="twister" id="twText"></div>
+      <div class="row">
+        <button class="btn" id="twSlow">🐢 Hear slow</button>
+        <button class="btn" id="twFast">⚡ Hear fast</button>
+        <button class="btn primary" id="twNext">Next twister →</button>
+      </div>
+      <p class="hint">Say it 3× slow, 3× medium, 3× fast. If you stumble, slow down. Clarity beats speed.</p>
+      <div class="row" style="margin-top:12px">
+        <span class="muted">Reps done:</span>
+        <span class="counter" id="twReps" style="font-size:24px">0</span>
+        <button class="btn" id="twRepAdd">+1 rep</button>
+        <button class="btn" id="twRepReset">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEAK -->
+  <section id="speak">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Impromptu topic</h2>
+        <select id="spLevel">
+          <option value="1">Level 1: Personal</option>
+          <option value="2">Level 2: Opinions</option>
+          <option value="3">Level 3: Abstract</option>
+          <option value="4">Business</option>
+          <option value="5">Storytelling</option>
+        </select>
+      </div>
+      <div class="twister" id="spTopic"></div>
+      <div class="row">
+        <span class="muted">Framework:</span> <span class="pill" id="spFramework"></span>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="spNext">New topic</button>
+        <select id="spDuration">
+          <option value="60">Speak 1 min</option>
+          <option value="120">Speak 2 min</option>
+          <option value="180">Speak 3 min</option>
+        </select>
+        <button class="btn primary" id="spStart">▶ Start (10s prep)</button>
+        <button class="btn" id="spStop" disabled>■ Stop</button>
+      </div>
+      <div class="timer" id="spTimer">0:00</div>
+      <div class="muted" id="spPhase">Press start. You get 10 seconds to think, then speak.</div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Record yourself</h2>
+        <p class="sub">Recording starts automatically when speaking time begins.</p>
+        <label class="row"><input type="checkbox" id="spRecord" checked> Record my talk</label>
+        <audio id="spAudio" controls style="display:none"></audio>
+        <div class="row" style="margin-top:8px">
+          <a class="btn" id="spDownload" style="display:none;text-decoration:none">⬇ Save recording</a>
+        </div>
+        <p class="hint" id="recHint">Save recordings into <code>11_Progress_Tracker/Recordings/</code>.</p>
+      </div>
+      <div class="card">
+        <h2>Filler counter</h2>
+        <p class="sub">Tap (or press Space) every time you hear "umm", "like", "you know", "basically"…</p>
+        <div class="counter" id="fillCount">0</div>
+        <div class="muted" id="fillRate">-</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn primary" id="fillAdd">+1 filler</button>
+          <button class="btn" id="fillReset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WARMUP -->
+  <section id="warmup">
+    <div class="card">
+      <h2>Guided 10-minute warm-up</h2>
+      <p class="sub">Stand up, relax your shoulders, and press start. The timer moves you through each step.</p>
+      <div class="big" id="wuStep">Ready?</div>
+      <p id="wuDesc" class="muted"></p>
+      <div class="timer" id="wuTimer" style="font-size:44px">-</div>
+      <div class="row">
+        <button class="btn primary" id="wuStart">▶ Start warm-up</button>
+        <button class="btn" id="wuSkip" disabled>Skip step →</button>
+        <button class="btn" id="wuStop" disabled>■ Stop</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------------- DATA ---------------- */
+const WORDS = [
+ ["articulate","ar-TIK-yuh-lut","Able to express ideas clearly","She's incredibly articulate in meetings."],
+ ["resilient","ri-ZIL-yunt","Recovers quickly from difficulty","Children are remarkably resilient."],
+ ["meticulous","muh-TIK-yuh-lus","Very careful about details","He's meticulous about his work."],
+ ["candid","KAN-did","Honest and direct","Thank you for your candid feedback."],
+ ["pragmatic","prag-MAT-ik","Practical, focused on what works","Let's take a pragmatic approach."],
+ ["tenacious","tuh-NAY-shus","Determined, doesn't give up","She's tenacious when chasing goals."],
+ ["eloquent","EL-uh-kwunt","Fluent and persuasive in speaking","He gave an eloquent speech."],
+ ["assertive","uh-SER-tiv","Confident and direct without being rude","Be assertive, not aggressive."],
+ ["perceptive","per-SEP-tiv","Notices things others miss","That's very perceptive of you."],
+ ["composed","kum-POHZD","Calm and in control","She remained composed under pressure."],
+ ["astute","uh-STOOT","Sharp, quick to understand","That was an astute observation."],
+ ["proactive","proh-AK-tiv","Acts before problems happen","She's proactive about solving issues."],
+ ["decisive","di-SY-siv","Makes decisions quickly and firmly","We need a decisive leader."],
+ ["inquisitive","in-KWIZ-i-tiv","Curious, asks questions","Inquisitive minds learn faster."],
+ ["conscientious","kon-shee-EN-shus","Careful to do things well","He's conscientious about deadlines."],
+ ["steadfast","STED-fast","Firm and loyal","He was steadfast in his support."],
+ ["perspective","per-SPEK-tiv","A way of seeing things","From my perspective, it's a great idea."],
+ ["nuance","NOO-ahns","A subtle difference","There's a nuance here we're missing."],
+ ["compelling","kum-PEL-ing","Very convincing or interesting","That's a compelling argument."],
+ ["crucial","KROO-shul","Extremely important","Timing is crucial."],
+ ["elaborate","i-LAB-uh-rayt","Explain in more detail","Could you elaborate on that point?"],
+ ["viable","VY-uh-bul","Able to work successfully","Is this a viable plan?"],
+ ["substantial","sub-STAN-shul","Large in amount or importance","We made substantial progress."],
+ ["consensus","kun-SEN-sus","General agreement","We reached a consensus."],
+ ["dilemma","di-LEM-uh","A difficult choice","I'm facing a real dilemma."],
+ ["rationale","rash-uh-NAL","The reason behind something","What's the rationale behind this?"],
+ ["ambiguous","am-BIG-yoo-us","Unclear, has more than one meaning","The instructions were ambiguous."],
+ ["concise","kun-SISE","Short and clear","Keep your answer concise."],
+ ["coherent","koh-HEER-unt","Logical and clear","Give a coherent explanation."],
+ ["scrutinize","SKROO-ti-nize","Examine very carefully","They scrutinized every detail."],
+ ["anticipate","an-TIS-i-payt","Expect and prepare for","We anticipate strong demand."],
+ ["leverage","LEV-er-ij","Use something to maximum advantage","Let's leverage our strengths."],
+ ["streamline","STREEM-line","Make simpler and more efficient","We streamlined the process."],
+ ["prioritize","pry-OR-i-tize","Decide what matters most","Prioritize the urgent tasks."],
+ ["delegate","DEL-i-gayt","Give a task to someone else","Learn to delegate."],
+ ["accountable","uh-KOWN-tuh-bul","Responsible for results","I hold myself accountable."],
+ ["milestone","MILE-stohn","An important stage","We hit a major milestone."],
+ ["mitigate","MIT-i-gayt","Reduce the harm of","How can we mitigate the risk?"],
+ ["facilitate","fuh-SIL-i-tayt","Make easier","I'll facilitate the meeting."],
+ ["tangible","TAN-juh-bul","Real, measurable","We need tangible results."],
+ ["robust","roh-BUST","Strong and reliable","A robust system."],
+ ["expedite","EK-spuh-dite","Speed up","Can we expedite the delivery?"],
+ ["transparent","trans-PAIR-unt","Open and honest","Be transparent with your team."],
+ ["proficient","pruh-FISH-unt","Skilled and competent","She's proficient in three languages."],
+ ["profound","pruh-FOWND","Very deep or intense","It had a profound impact on me."],
+ ["paramount","PAR-uh-mownt","More important than anything else","Safety is paramount."],
+ ["pivotal","PIV-uh-tul","Of central importance","A pivotal moment in my career."],
+ ["unprecedented","un-PRES-i-den-tid","Never happened before","Unprecedented growth."],
+ ["ubiquitous","yoo-BIK-wi-tus","Found everywhere","Smartphones are ubiquitous."],
+ ["holistic","hoh-LIS-tik","Considering the whole","A holistic approach to health."],
+ ["resonate","REZ-uh-nayt","Strike a deep chord","Your message really resonated with me."],
+ ["serendipity","ser-un-DIP-i-tee","A happy accident","We met by pure serendipity."],
+ ["quintessential","kwin-tuh-SEN-shul","The perfect example of","He's the quintessential gentleman."],
+ ["bolster","BOHL-ster","Support, strengthen","It bolstered my confidence."],
+ ["cultivate","KUL-ti-vayt","Develop over time","Cultivate good habits."],
+ ["foster","FOS-ter","Encourage the development of","Foster a culture of trust."],
+ ["integrity","in-TEG-ri-tee","Honesty and strong principles","A person of integrity."],
+ ["apprehensive","ap-ri-HEN-siv","Anxious about the future","I was apprehensive at first."],
+ ["intrigued","in-TREEGD","Very curious, interested","I'm intrigued by your idea."],
+ ["poignant","POY-nyunt","Deeply moving","It was a poignant farewell speech."]
+];
+
+const TWISTERS = {
+ 1: ["Red lorry, yellow lorry.","Unique New York.","Toy boat. Toy boat. Toy boat.","Good blood, bad blood.","Fresh fried fish.","Red leather, yellow leather.","Eleven benevolent elephants.","Truly rural.","A proper copper coffee pot.","Which wristwatches are Swiss wristwatches?","Greek grapes.","Thin sticks, thick bricks."],
+ 2: ["She sells seashells by the seashore.","How can a clam cram in a clean cream can?","Fred fed Ted bread, and Ted fed Fred bread.","Four fine fresh fish for you.","Lesser leather never weathered wetter weather better.","I saw Susie sitting in a shoeshine shop.","Six sticky skeletons.","Nine nice night nurses nursing nicely.","A happy hippo hopped and hiccupped.","Many an anemone sees an enemy anemone."],
+ 3: ["The thirty-three thieves thought that they thrilled the throne throughout Thursday.","Three free throws.","I thought a thought, but the thought I thought wasn't the thought I thought I thought.","Very well, very well, we will vote for victory.","Vincent vowed vengeance very vehemently.","Which witch wished which wicked wish?","Wendy's vest was very wet on Wednesday.","Round the rugged rocks the ragged rascal ran.","Larry sent the latter a letter later.","Sheep should sleep in a shed.","Peter Piper picked a peck of pickled peppers.","Kitty caught the kitten in the kitchen.","Great gray goats graze in green grass."],
+ 4: ["How much wood would a woodchuck chuck if a woodchuck could chuck wood?","Betty Botter bought some butter, but she said the butter's bitter. If I put it in my batter, it will make my batter bitter.","A skunk sat on a stump and thunk the stump stunk, but the stump thunk the skunk stunk.","Can you imagine an imaginary menagerie manager imagining managing an imaginary menagerie?","If two witches were watching two watches, which witch would watch which watch?","Silly Sally swiftly shooed seven silly sheep.","Freshly fried flying fish, freshly fried flesh.","The great Greek grape growers grow great Greek grapes.","Mixed biscuits, mixed biscuits, mixed biscuits."],
+ 5: ["The sixth sick sheikh's sixth sheep's sick.","Pad kid poured curd pulled cod.","Rory the warrior and Roger the worrier were reared wrongly in a rural brewery.","Irish wristwatch, Swiss wristwatch.","Six Czech cricket critics.","Specific Pacific. Specific Pacific. Specific Pacific.","The seething sea ceaseth, and thus the seething sea sufficeth us.","Thirty-three thousand people think that Thursday is their thirtieth birthday.","Statistically, the specifically specified sixth statistic is the most statistically significant.","Rural juror, rural juror, rural juror.","Theophilus Thistle, the successful thistle-sifter, thrust three thousand thistles through the thick of his thumb."]
+};
+
+const TOPICS = {
+ 1: ["Describe your perfect day.","What did you do last weekend?","Describe your hometown.","What's your favourite food and why?","Talk about your best friend.","Describe your morning routine.","Talk about a place you'd love to visit.","What's the best gift you've ever received?","Describe your dream house.","What's a skill you want to learn?","Describe your favourite teacher.","Talk about a childhood memory.","What's your favourite festival and how do you celebrate it?","What would your ideal job look like?","What's the best advice you've ever received?","What's something you're proud of?"],
+ 2: ["Is social media good or bad for society?","What makes a good leader?","Describe a difficult decision you made.","What's the most important invention in history?","Talk about a time you failed and what you learned.","Is it better to live in a city or the countryside?","What does success mean to you?","Should everyone go to university?","What's more important: talent or hard work?","Should people work 4 days a week?","Should we be afraid of artificial intelligence?","Describe a moment that changed your life.","What would you tell your 15-year-old self?","What makes a good friend?"],
+ 3: ["Is it ever okay to lie?","Can money buy happiness?","Is privacy dead in the digital age?","What does it mean to live a meaningful life?","Are leaders born or made?","What's the role of failure in success?","What's the difference between knowledge and wisdom?","Is it better to be loved or respected?","Is technology making us smarter or lazier?","Is it more important to be kind or to be honest?","Is 'follow your passion' good advice?","If you could solve one global problem, which would it be?"],
+ 4: ["Pitch a product in your room as if to investors.","Explain your job to a 10-year-old.","How would you improve your company or college?","What makes a great team?","How do you handle stress at work?","Convince your boss to give you a raise.","How would you handle an angry customer?","Present a new idea for a mobile app.","Explain a complex concept from your field simply.","Sell me this pen."],
+ 5: ["Tell the story of the most embarrassing moment of your life.","Tell about a time you were completely lost.","The best day of your life, told like a movie.","A time you stood up for something.","A time something went wrong but turned out fine.","The first time you did something scary.","A lesson you learned the hard way.","A conversation you'll never forget."]
+};
+const FRAMEWORKS = ["PREP: Point → Reason → Example → Point","STAR: Situation → Task → Action → Result","Past → Present → Future","What? → So what? → Now what?","Problem → Solution → Benefit","Rule of Three: three clear reasons","Story: Hook → Setting → Conflict → Turn → Lesson"];
+
+const CHECKS = ["Warm-up (breathing, lip trills, humming)","Tongue twisters (3× slow, medium, fast)","Pronunciation drill","5 new words spoken in sentences","Read aloud for 5 minutes","Impromptu talk, recorded","Listened back and noted 1 improvement"];
+
+const FOCUS = ["Voice & breath: hum and breathe from the belly","Pronunciation & tongue twisters","Vocabulary & phrases (power day)","Fluency & shadowing","Speaking frameworks & impromptu","Real conversation, storytelling or presentation (power day)","Weekly review + light warm-up"];
+
+const WARMUP = [
+ ["Body release","Neck rolls, shoulder rolls, shake out your arms and legs, massage your jaw.",60],
+ ["Belly breathing","In through the nose for 4 (belly out), hold 4, out through the mouth for 8.",60],
+ ["Long hiss","Belly breath in, then release on a steady 'ssssss' for as long as you can.",60],
+ ["Lip trills","Flutter your lips like a motorboat, 'brrrrr', sliding low to high and back.",60],
+ ["Humming","Lips closed, hum 'mmmm'. Feel the buzz in your lips and chest. Then 'mmmm-AAAH'.",60],
+ ["Tongue gymnastics","Stretch the tongue out, circle it around your teeth, big face / small face.",60],
+ ["Exaggerated vowels","A – E – I – O – U, then OO – EE – OO – EE, with huge mouth movements.",60],
+ ["Articulation blast","Pa-ta-ka ×10, Ba-da-ga ×10, 'Red leather, yellow leather', 'Unique New York'.",90],
+ ["Power voice","Count 1 to 10 from soft to full projection. Then: 'Good morning, everyone. Let's begin.'",30]
+];
+
+/* ---------------- HELPERS ---------------- */
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const todayKey = (d=new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const fmt = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+function speak(text, rate=0.9){
+  if(!("speechSynthesis" in window)) { alert("Text-to-speech isn't supported in this browser."); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=rate;
+  speechSynthesis.speak(u);
+}
+function beep(freq=880, ms=180){
+  try { const c = new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(); const g=c.createGain();
+    o.frequency.value=freq; o.connect(g); g.connect(c.destination); g.gain.value=0.15; o.start();
+    setTimeout(()=>{o.stop(); c.close();}, ms); } catch(e){}
+}
+
+/* ---------------- TABS ---------------- */
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); $(b.dataset.tab).classList.add("active");
+});
+
+/* ---------------- TODAY ---------------- */
+const store = JSON.parse(localStorage.getItem("eng-practice") || "{}");
+function save(){ localStorage.setItem("eng-practice", JSON.stringify(store)); }
+function dayComplete(key){ const d = store[key]; return d && CHECKS.every((_,i)=>d[i]); }
+function renderToday(){
+  const now = new Date();
+  $("todayDate").textContent = now.toLocaleDateString(undefined,{weekday:"long", month:"long", day:"numeric"});
+  $("focus").textContent = FOCUS[(now.getDay()+6)%7];
+  const k = todayKey(); store[k] = store[k] || {};
+  $("checklist").innerHTML = CHECKS.map((c,i)=>`<label class="check"><input type="checkbox" data-i="${i}" ${store[k][i]?"checked":""}> ${c}</label>`).join("");
+  $("checklist").querySelectorAll("input").forEach(inp => inp.onchange = () => { store[k][inp.dataset.i]=inp.checked; save(); renderStreak(); });
+  renderStreak();
+}
+function renderStreak(){
+  let streak=0; const d=new Date();
+  if(!dayComplete(todayKey(d))) d.setDate(d.getDate()-1);
+  while(dayComplete(todayKey(d))){ streak++; d.setDate(d.getDate()-1); }
+  $("streak").textContent = streak + (streak===1?" day":" days");
+  const total = Object.keys(store).filter(dayComplete).length;
+  $("totalDays").textContent = `${total} complete day${total===1?"":"s"} in total`;
+}
+
+/* ---------------- WORDS ---------------- */
+let wIdx = Math.floor((Date.now()/86400000)) % WORDS.length;
+function showWord(){
+  const [w,s,m,e] = WORDS[wIdx];
+  $("wordText").textContent=w; $("wordSay").textContent=s; $("wordMeaning").textContent=m; $("wordExample").textContent=`"${e}"`;
+  $("wordTag").textContent = `Word ${wIdx+1} of ${WORDS.length}`;
+}
+$("wordSpeak").onclick=()=>{ const [w,,,e]=WORDS[wIdx]; speak(`${w}. ${w}. ${e}`, 0.85); };
+$("wordNext").onclick=()=>{ wIdx=(wIdx+1)%WORDS.length; showWord(); };
+
+/* ---------------- TWISTERS ---------------- */
+let twReps=0;
+function showTwister(){ $("twText").textContent = pick(TWISTERS[$("twLevel").value]); twReps=0; $("twReps").textContent=0; }
+$("twLevel").onchange=showTwister; $("twNext").onclick=showTwister;
+$("twSlow").onclick=()=>speak($("twText").textContent,0.6);
+$("twFast").onclick=()=>speak($("twText").textContent,1.3);
+$("twRepAdd").onclick=()=>{ $("twReps").textContent=++twReps; };
+$("twRepReset").onclick=()=>{ twReps=0; $("twReps").textContent=0; };
+
+/* ---------------- SPEAK ---------------- */
+let spInt=null, recorder=null, chunks=[], stream=null, speakStart=0, fillers=0;
+function newTopic(){ $("spTopic").textContent=pick(TOPICS[$("spLevel").value]); $("spFramework").textContent=pick(FRAMEWORKS); }
+$("spLevel").onchange=newTopic; $("spNext").onclick=newTopic;
+
+async function startRecording(){
+  if(!$("spRecord").checked) return;
+  try{
+    stream = await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[]; recorder=new MediaRecorder(stream);
+    recorder.ondataavailable=e=>chunks.push(e.data);
+    recorder.onstop=()=>{
+      const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"}); const url=URL.createObjectURL(blob);
+      $("spAudio").src=url; $("spAudio").style.display="block";
+      const a=$("spDownload"); a.href=url; a.download=`${todayKey()}_impromptu.webm`; a.style.display="inline-block";
+      stream.getTracks().forEach(t=>t.stop());
+    };
+    recorder.start();
+  }catch(e){ $("recHint").textContent="Microphone not available. Allow mic access in your browser, or use your phone's recorder."; }
+}
+function stopAll(){
+  clearInterval(spInt); spInt=null;
+  if(recorder && recorder.state!=="inactive") recorder.stop();
+  $("spStart").disabled=false; $("spStop").disabled=true;
+  $("spTimer").className="timer";
+}
+$("spStart").onclick=()=>{
+  let prep=10; const dur=+$("spDuration").value;
+  fillers=0; $("fillCount").textContent=0; $("fillRate").textContent="-";
+  $("spAudio").style.display="none"; $("spDownload").style.display="none";
+  $("spStart").disabled=true; $("spStop").disabled=false;
+  $("spTimer").className="timer prep"; $("spTimer").textContent=fmt(prep); $("spPhase").textContent="Think: what's your main point? Pick your framework.";
+  spInt=setInterval(async ()=>{
+    prep--;
+    if(prep>0){ $("spTimer").textContent=fmt(prep); return; }
+    clearInterval(spInt); beep(990);
+    $("spTimer").className="timer go"; $("spPhase").textContent="Speak! Breathe, slow down, pause instead of 'umm'.";
+    await startRecording(); speakStart=Date.now();
+    let left=dur; $("spTimer").textContent=fmt(left);
+    spInt=setInterval(()=>{
+      left--; $("spTimer").textContent=fmt(Math.max(left,0));
+      if(left===10) beep(660,120);
+      if(left<=0){ beep(440,400); $("spPhase").textContent="Time! Listen back and count your fillers."; stopAll(); updateRate(); }
+    },1000);
+  },1000);
+};
+$("spStop").onclick=()=>{ stopAll(); $("spPhase").textContent="Stopped. Listen back below."; updateRate(); };
+
+function updateRate(){
+  const mins = speakStart ? Math.max((Date.now()-speakStart)/60000, 0.1) : 0;
+  $("fillRate").textContent = mins ? `${(fillers/mins).toFixed(1)} fillers per minute (goal: under 1)` : "-";
+}
+$("fillAdd").onclick=()=>{ $("fillCount").textContent=++fillers; updateRate(); };
+$("fillReset").onclick=()=>{ fillers=0; $("fillCount").textContent=0; $("fillRate").textContent="-"; };
+document.addEventListener("keydown",e=>{
+  if(e.code==="Space" && $("speak").classList.contains("active") && e.target.tagName!=="SELECT" && e.target.tagName!=="INPUT"){
+    e.preventDefault(); $("fillAdd").click();
+  }
+});
+
+/* ---------------- WARM-UP ---------------- */
+let wuInt=null, wuI=0, wuLeft=0;
+function wuShow(){
+  if(wuI>=WARMUP.length){ wuEnd(true); return; }
+  const [t,d,s]=WARMUP[wuI]; wuLeft=s;
+  $("wuStep").textContent=`${wuI+1}. ${t}`; $("wuDesc").textContent=d; $("wuTimer").textContent=fmt(wuLeft);
+  beep(880,150);
+}
+function wuEnd(done){
+  clearInterval(wuInt); wuInt=null;
+  $("wuStart").disabled=false; $("wuSkip").disabled=true; $("wuStop").disabled=true;
+  if(done){ $("wuStep").textContent="Warm-up complete! 🎉"; $("wuDesc").textContent="Your voice is ready. Go speak."; $("wuTimer").textContent="✓";
+    const k=todayKey(); store[k]=store[k]||{}; store[k][0]=true; save(); renderToday(); }
+}
+$("wuStart").onclick=()=>{
+  wuI=0; wuShow(); $("wuStart").disabled=true; $("wuSkip").disabled=false; $("wuStop").disabled=false;
+  wuInt=setInterval(()=>{ wuLeft--; $("wuTimer").textContent=fmt(Math.max(wuLeft,0)); if(wuLeft<=0){ wuI++; wuShow(); } },1000);
+};
+$("wuSkip").onclick=()=>{ wuI++; wuShow(); };
+$("wuStop").onclick=()=>{ wuEnd(false); $("wuStep").textContent="Stopped"; $("wuDesc").textContent=""; $("wuTimer").textContent="-"; };
+
+/* ---------------- INIT ---------------- */
+renderToday(); showWord(); showTwister(); newTopic();
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+# Personal voice/video recordings stay on this computer only
+11_Progress_Tracker/Recordings/*
+!11_Progress_Tracker/Recordings/README.md
+
+# OS clutter
+desktop.ini
+Thumbs.db
+.DS_Store
