@@ -1,0 +1,26 @@
+title: Speak Like a Pro
+description: English Communication Mastery, from zero to hero in 90 days.
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-titles-from-headings
+
+relative_links:
+  enabled: true
+
+# Every lesson uses the site layout in _layouts/default.html
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+
+exclude:
+  - .gitignore

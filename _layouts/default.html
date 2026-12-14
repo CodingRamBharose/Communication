@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }}: {{ site.description }}{% else %}{{ page.title | default: site.title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+{% assign is_home = false %}{% if page.url == "/" %}{% assign is_home = true %}{% endif %}
+<body class="{% if is_home %}home{% endif %}">
+
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Open menu" onclick="document.body.classList.toggle('nav-open')">☰</button>
+  <a class="brand" href="{{ '/' | relative_url }}"><span class="brand-logo">🎙️</span><span>Speak Like a Pro</span></a>
+  <a class="topbar-app" href="{{ '/Practice_App/' | relative_url }}">🎯 <span>Practice App</span></a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="progress-box">
+      <div class="progress-head"><span>Your progress</span><span id="progress-count">0 / 0</span></div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+    <nav class="nav">
+      <a href="{{ '/' | relative_url }}" class="nav-link{% if is_home %} active{% endif %}">🏠 Home</a>
+      <a href="{{ '/Practice_App/' | relative_url }}" class="nav-link">🎯 Practice App</a>
+      {% for s in site.data.nav %}
+      <div class="nav-section">
+        <div class="nav-title"><span>{{ s.icon }}</span> {{ s.section }}</div>
+        {% for p in s.pages %}
+        <a href="{{ p.url | relative_url }}" data-lesson="{{ p.url }}" class="nav-link lesson{% if p.url == page.url %} active{% endif %}">{{ p.title }}</a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+  </aside>
+  <div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+
+  <main class="content">
+    {% if is_home %}
+    <section class="hero">
+      <span class="hero-badge">90-day program · daily practice</span>
+      <h1>Speak English with <em>confidence</em>, clarity &amp; presence.</h1>
+      <p>Voice training, pronunciation, vocabulary, fluency and stage presence. One short session every day, from zero to hero.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ '/00_Start_Here/01_Baseline_Test.html' | relative_url }}">Start Day 1 →</a>
+        <a class="btn" href="{{ '/01_Daily_Practice/Daily_Routine.html' | relative_url }}">Today's routine</a>
+        <a class="btn" href="{{ '/Practice_App/' | relative_url }}">🎯 Practice App</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>42</b><span>lessons</span></div>
+        <div><b>130+</b><span>power words</span></div>
+        <div><b>100</b><span>tongue twisters</span></div>
+        <div><b>120</b><span>speaking topics</span></div>
+      </div>
+    </section>
+
+    <h2 class="section-heading">Your course</h2>
+    <div class="cards">
+      {% for s in site.data.nav %}
+      <a class="card" href="{{ s.pages[0].url | relative_url }}">
+        <span class="card-icon">{{ s.icon }}</span>
+        <span class="card-title">{{ s.section }}</span>
+        <span class="card-meta">{{ s.pages | size }} lesson{% if s.pages.size > 1 %}s{% endif %}</span>
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <article class="markdown">
+      {{ content }}
+    </article>
+
+    {% unless is_home %}
+    {% assign all = "" | split: "" %}
+    {% for s in site.data.nav %}{% for p in s.pages %}{% assign all = all | push: p %}{% endfor %}{% endfor %}
+    {% assign idx = -1 %}
+    {% for p in all %}{% if p.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+
+    <div class="done-row">
+      <button type="button" class="done-btn" id="done-btn" data-lesson="{{ page.url }}">Mark lesson as done</button>
+    </div>
+
+    {% if idx >= 0 %}
+    {% assign prev_i = idx | minus: 1 %}{% assign next_i = idx | plus: 1 %}
+    <nav class="pager">
+      {% if idx > 0 %}{% assign prev = all[prev_i] %}
+      <a class="pager-link" href="{{ prev.url | relative_url }}"><small>← Previous</small><span>{{ prev.title }}</span></a>
+      {% else %}<span></span>{% endif %}
+      {% assign next = all[next_i] %}
+      {% if next %}
+      <a class="pager-link next" href="{{ next.url | relative_url }}"><small>Next →</small><span>{{ next.title }}</span></a>
+      {% endif %}
+    </nav>
+    {% endif %}
+    {% endunless %}
+
+    <footer class="site-footer">Speak out loud. Record yourself. Never miss two days in a row.</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var KEY = "slap-done";
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save() { localStorage.setItem(KEY, JSON.stringify(done)); }
+
+  // Sidebar ticks + progress bar
+  function renderProgress() {
+    var links = document.querySelectorAll(".nav-link.lesson");
+    var count = 0;
+    links.forEach(function (a) {
+      var isDone = !!done[a.dataset.lesson];
+      a.classList.toggle("done", isDone);
+      if (isDone) count++;
+    });
+    document.getElementById("progress-count").textContent = count + " / " + links.length;
+    document.getElementById("progress-fill").style.width = (links.length ? (count / links.length) * 100 : 0) + "%";
+    var btn = document.getElementById("done-btn");
+    if (btn) {
+      var d = !!done[btn.dataset.lesson];
+      btn.classList.toggle("is-done", d);
+      btn.textContent = d ? "✓ Done. Click to undo" : "Mark lesson as done";
+    }
+  }
+  var btn = document.getElementById("done-btn");
+  if (btn) btn.addEventListener("click", function () {
+    var k = btn.dataset.lesson;
+    if (done[k]) delete done[k]; else done[k] = true;
+    save(); renderProgress();
+  });
+  renderProgress();
+
+  var article = document.querySelector(".markdown");
+
+  // Remove the plain "Back to home" footer (the site has its own navigation)
+  article.querySelectorAll("a").forEach(function (a) {
+    if (a.textContent.indexOf("Back to home") !== -1) {
+      var p = a.closest("p"); var hr = p && p.previousElementSibling;
+      if (hr && hr.tagName === "HR") hr.remove();
+      if (p) p.remove();
+    }
+  });
+
+  // Home page: the hero and cards replace the README's title, app link and contents list
+  function removeSection(h2) {
+    var before = h2.previousElementSibling;
+    if (before && before.tagName === "HR") before.remove();
+    var el = h2.nextElementSibling;
+    while (el && el.tagName !== "H2") {
+      var nx = el.nextElementSibling;
+      if (el.tagName === "HR" && nx && nx.tagName === "H2") break;
+      el.remove(); el = nx;
+    }
+    h2.remove();
+  }
+  if (document.body.classList.contains("home")) {
+    var h1 = article.querySelector("h1"); if (h1) h1.remove();
+    article.querySelectorAll("h2").forEach(function (h) {
+      var t = h.textContent;
+      if (t.indexOf("Contents") !== -1 || t.indexOf("Practice App") !== -1) removeSection(h);
+    });
+    var first = article.firstElementChild;
+    if (first && first.tagName === "HR") first.remove();
+  }
+
+  // Wide tables scroll sideways on phones
+  article.querySelectorAll("table").forEach(function (t) {
+    var w = document.createElement("div"); w.className = "table-wrap";
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+
+  // Turn "[ ]" list items into real checkboxes that remember their state
+  var page = {{ page.url | jsonify }};
+  var boxes = {};
+  try { boxes = JSON.parse(localStorage.getItem("slap-boxes:" + page) || "{}"); } catch (e) {}
+  var n = 0;
+  article.querySelectorAll("li").forEach(function (li) {
+    var walker = document.createTreeWalker(li, NodeFilter.SHOW_TEXT, null);
+    var node = walker.nextNode();
+    while (node && !node.nodeValue.trim()) node = walker.nextNode();
+    if (!node) return;
+    var m = node.nodeValue.match(/^\s*\[( |x|X)\]\s*/);
+    if (!m) return;
+    var id = n++;
+    node.nodeValue = node.nodeValue.slice(m[0].length);
+    var cb = document.createElement("input");
+    cb.type = "checkbox"; cb.className = "task";
+    cb.checked = id in boxes ? boxes[id] : m[1].toLowerCase() === "x";
+    cb.addEventListener("change", function () {
+      boxes[id] = cb.checked; localStorage.setItem("slap-boxes:" + page, JSON.stringify(boxes));
+    });
+    node.parentNode.insertBefore(cb, node);
+    li.classList.add("task-item");
+  });
+
+  // Close the mobile menu after choosing a lesson
+  document.querySelectorAll(".sidebar a").forEach(function (a) {
+    a.addEventListener("click", function () { document.body.classList.remove("nav-open"); });
+  });
+  var active = document.querySelector(".nav-link.active");
+  var sidebar = document.querySelector(".sidebar");
+  if (active && sidebar) sidebar.scrollTop = active.offsetTop - sidebar.clientHeight / 2;
+})();
+</script>
+</body>
+</html>

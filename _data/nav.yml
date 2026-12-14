@@ -1,0 +1,92 @@
+# Sidebar navigation and Previous/Next order for the website.
+# Add a new lesson here to make it appear in the menu.
+
+- section: Start Here
+  icon: "🚀"
+  pages:
+    - { title: "Baseline Test", url: "/00_Start_Here/01_Baseline_Test.html" }
+    - { title: "90-Day Roadmap", url: "/00_Start_Here/02_90_Day_Roadmap.html" }
+
+- section: Daily Practice
+  icon: "📅"
+  pages:
+    - { title: "Daily Routine", url: "/01_Daily_Practice/Daily_Routine.html" }
+    - { title: "Morning Warm-Up", url: "/01_Daily_Practice/Morning_Warmup.html" }
+
+- section: Voice Training
+  icon: "🎙️"
+  pages:
+    - { title: "Breathing", url: "/02_Voice_Training/01_Breathing.html" }
+    - { title: "Deep, Resonant Voice", url: "/02_Voice_Training/02_Deep_Resonant_Voice.html" }
+    - { title: "Clarity & Articulation", url: "/02_Voice_Training/03_Clarity_and_Articulation.html" }
+    - { title: "Projection, Pace, Pitch, Pauses", url: "/02_Voice_Training/04_Projection_Pace_Pitch_Pauses.html" }
+    - { title: "Voice Care", url: "/02_Voice_Training/05_Voice_Care.html" }
+
+- section: Pronunciation
+  icon: "🗣️"
+  pages:
+    - { title: "Vowels & Consonants", url: "/03_Pronunciation/01_Sounds_Vowels_Consonants.html" }
+    - { title: "Minimal Pairs", url: "/03_Pronunciation/02_Minimal_Pairs.html" }
+    - { title: "Word Stress", url: "/03_Pronunciation/03_Word_Stress.html" }
+    - { title: "Sentence Stress & Intonation", url: "/03_Pronunciation/04_Sentence_Stress_and_Intonation.html" }
+    - { title: "Connected Speech", url: "/03_Pronunciation/05_Connected_Speech.html" }
+    - { title: "Mispronounced Words", url: "/03_Pronunciation/06_Commonly_Mispronounced_Words.html" }
+
+- section: Tongue Twisters
+  icon: "👅"
+  pages:
+    - { title: "100 Tongue Twisters", url: "/04_Tongue_Twisters/Tongue_Twisters.html" }
+
+- section: Vocabulary
+  icon: "📚"
+  pages:
+    - { title: "How to Learn Words", url: "/05_Vocabulary/01_How_to_Learn_Words.html" }
+    - { title: "30 Days of Power Words", url: "/05_Vocabulary/02_Power_Words_30_Days.html" }
+    - { title: "Upgrade Weak Words", url: "/05_Vocabulary/03_Upgrade_Weak_Words.html" }
+    - { title: "Phrasal Verbs", url: "/05_Vocabulary/04_Phrasal_Verbs.html" }
+    - { title: "Idioms & Expressions", url: "/05_Vocabulary/05_Idioms_and_Expressions.html" }
+    - { title: "Collocations", url: "/05_Vocabulary/06_Collocations.html" }
+    - { title: "My Word Bank", url: "/05_Vocabulary/My_Word_Bank.html" }
+
+- section: Phrases
+  icon: "💬"
+  pages:
+    - { title: "Everyday Conversation", url: "/06_Phrases/01_Everyday_Conversation.html" }
+    - { title: "Professional & Meetings", url: "/06_Phrases/02_Professional_and_Meetings.html" }
+    - { title: "Opinions & Disagreeing", url: "/06_Phrases/03_Opinions_Agree_Disagree.html" }
+    - { title: "Kill the Fillers", url: "/06_Phrases/04_Fillers_Transitions.html" }
+    - { title: "Small Talk & Networking", url: "/06_Phrases/05_Small_Talk_and_Networking.html" }
+    - { title: "Interview Phrases", url: "/06_Phrases/06_Interview_Phrases.html" }
+
+- section: Grammar for Speaking
+  icon: "✍️"
+  pages:
+    - { title: "Common Mistakes", url: "/07_Grammar_for_Speaking/Common_Mistakes.html" }
+
+- section: Fluency
+  icon: "🌊"
+  pages:
+    - { title: "Shadowing", url: "/08_Fluency/01_Shadowing.html" }
+    - { title: "Speaking Frameworks", url: "/08_Fluency/02_Speaking_Frameworks.html" }
+    - { title: "120 Impromptu Topics", url: "/08_Fluency/03_Impromptu_Topics.html" }
+    - { title: "Thinking in English", url: "/08_Fluency/04_Thinking_in_English.html" }
+
+- section: Listening
+  icon: "🎧"
+  pages:
+    - { title: "Listening Practice", url: "/09_Listening/Listening_Practice.html" }
+
+- section: Presence & Speaking
+  icon: "🌟"
+  pages:
+    - { title: "Body Language & Eye Contact", url: "/10_Presence_and_Public_Speaking/01_Body_Language_and_Eye_Contact.html" }
+    - { title: "Storytelling", url: "/10_Presence_and_Public_Speaking/02_Storytelling.html" }
+    - { title: "Stand Out in the Room", url: "/10_Presence_and_Public_Speaking/03_Stand_Out_in_the_Room.html" }
+    - { title: "Handling Nerves", url: "/10_Presence_and_Public_Speaking/04_Handling_Nerves.html" }
+
+- section: Progress Tracker
+  icon: "📈"
+  pages:
+    - { title: "Daily Log", url: "/11_Progress_Tracker/Daily_Log.html" }
+    - { title: "Weekly Review", url: "/11_Progress_Tracker/Weekly_Review.html" }
+    - { title: "Recordings", url: "/11_Progress_Tracker/Recordings/" }

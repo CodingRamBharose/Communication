@@ -10,11 +10,11 @@ This folder is your **complete training system**. It is not something to read on
 
 | # | Pillar | What it gives you | Folder |
 |---|--------|-------------------|--------|
-| 1 | **Voice** | A deep, clear, steady, confident voice | [Voice Training](#voice-training) |
-| 2 | **Pronunciation** | People understand you the first time | [Pronunciation](#pronunciation), [Tongue Twisters](#tongue-twisters) |
-| 3 | **Vocabulary & Phrases** | The right word at the right moment | [Vocabulary](#vocabulary), [Phrases](#phrases) |
-| 4 | **Fluency** | Speaking without freezing, fillers or translating in your head | [Grammar](#grammar-for-speaking), [Fluency](#fluency), [Listening](#listening) |
-| 5 | **Presence** | Body language, storytelling, confidence: standing out in the room | [Presence](#presence--public-speaking) |
+| 1 | **Voice** | A deep, clear, steady, confident voice | [Voice Training](02_Voice_Training/01_Breathing.md) |
+| 2 | **Pronunciation** | People understand you the first time | [Pronunciation](03_Pronunciation/01_Sounds_Vowels_Consonants.md), [Tongue Twisters](04_Tongue_Twisters/Tongue_Twisters.md) |
+| 3 | **Vocabulary & Phrases** | The right word at the right moment | [Vocabulary](05_Vocabulary/01_How_to_Learn_Words.md), [Phrases](06_Phrases/01_Everyday_Conversation.md) |
+| 4 | **Fluency** | Speaking without freezing, fillers or translating in your head | [Grammar](07_Grammar_for_Speaking/Common_Mistakes.md), [Fluency](08_Fluency/01_Shadowing.md), [Listening](09_Listening/Listening_Practice.md) |
+| 5 | **Presence** | Body language, storytelling, confidence: standing out in the room | [Presence](10_Presence_and_Public_Speaking/01_Body_Language_and_Eye_Contact.md) |
 
 ---
 

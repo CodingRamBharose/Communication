@@ -118,7 +118,7 @@ numerous · plenty of · a wealth of · a great deal of (uncountable) · countle
 4. I think this is a very important thing.
 5. He was very tired after a very busy day.
 
-<details>
+<details markdown="1">
 <summary>Sample answers</summary>
 
 1. The movie was **fascinating** but **lengthy**.
