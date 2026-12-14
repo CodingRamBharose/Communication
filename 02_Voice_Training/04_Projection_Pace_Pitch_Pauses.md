@@ -86,3 +86,7 @@ Monotone = boring. Too much up-and-down = nervous or childish. Aim for **natural
 3. Read it again adding **pace changes**.
 4. Read it again adding **power pauses**.
 5. Record the last version. It should sound like a different person from #1.
+
+---
+
+[← Back to home](../README.md)

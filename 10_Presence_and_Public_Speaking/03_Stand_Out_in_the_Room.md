@@ -105,3 +105,7 @@ Power without warmth = arrogant. Warmth without power = likeable but ignored. **
 | 10 | Lead a meeting or discussion |
 | 11 | Give a toast, speech or presentation to 10+ people |
 | 12 | Teach something to a group |
+
+---
+
+[← Back to home](../README.md)

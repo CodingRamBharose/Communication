@@ -127,3 +127,7 @@ numerous · plenty of · a wealth of · a great deal of (uncountable) · countle
 4. I **believe** this is a **crucial issue**.
 5. He was **exhausted** after a **hectic** day.
 </details>
+
+---
+
+[← Back to home](../README.md)

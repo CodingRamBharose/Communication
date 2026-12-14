@@ -98,3 +98,7 @@ em-ploy-**EE** · re-fu-**GEE** · en-gi-**NEER** · vol-un-**TEER** · Chi-**NE
 2. Look up the stress.
 3. Clap on the stressed syllable as you say each word: **PHO**(clap)-to-graph.
 4. Use 3 of them in sentences with correct stress.
+
+---
+
+[← Back to home](../README.md)

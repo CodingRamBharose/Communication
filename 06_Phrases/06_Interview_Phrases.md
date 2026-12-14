@@ -69,3 +69,7 @@ achieved · led · launched · built · created · designed · delivered · impr
 2. Answer each aloud on video.
 3. Watch and check: eye contact, smile, pace, fillers, structure.
 4. Repeat until each answer feels natural and stays under 2 minutes.
+
+---
+
+[← Back to home](../README.md)

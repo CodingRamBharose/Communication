@@ -104,3 +104,7 @@ Ready-made phrases let you respond **instantly** without building sentences from
 - "I've got to run, but let's catch up soon."
 - "Let's stay in touch."
 - "Take care!" · "Have a good one!" · "See you around!"
+
+---
+
+[← Back to home](../README.md)

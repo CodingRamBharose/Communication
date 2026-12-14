@@ -92,3 +92,7 @@ Function words shrink when unstressed:
 4. "Pick it up and put it on." → "Pi-ki-tup an pu-ti-ton."
 5. "Turn it off at eight o'clock." → "Tur-ni-toff a-teigh-to-clock."
 6. "Tell them I'll call them back." → "Tell 'em I'll call 'em back."
+
+---
+
+[← Back to home](../README.md)

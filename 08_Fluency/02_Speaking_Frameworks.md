@@ -101,3 +101,7 @@ People remember things in threes.
 3. **10 seconds** to think, then speak for **1–2 minutes**, recorded.
 4. Listen back: was the structure clear? Could a listener repeat your main point?
 5. Try the **same topic with a different framework**.
+
+---
+
+[← Back to home](../README.md)

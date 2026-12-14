@@ -73,3 +73,7 @@ Choose one:
 - You can't remember if you read something in English or your native language
 - You respond faster in conversations
 - Words "just come" without searching
+
+---
+
+[← Back to home](../README.md)

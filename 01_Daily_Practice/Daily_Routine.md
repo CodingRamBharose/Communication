@@ -80,3 +80,7 @@ These cost zero extra time. Stack them on things you already do:
 - **Record at least one thing**, every session.
 - **Out loud, always.** Whispering or reading silently does not count.
 - **End on a win.** Finish with something you're good at so you leave motivated.
+
+---
+
+[← Back to home](../README.md)

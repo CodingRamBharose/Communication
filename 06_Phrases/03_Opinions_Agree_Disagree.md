@@ -94,3 +94,7 @@ Pick a topic. Argue **FOR** for 1 minute, then **AGAINST** for 1 minute. Use phr
 8. Success is more about luck than hard work.
 9. Children should be allowed to use smartphones.
 10. Travelling is the best form of education.
+
+---
+
+[← Back to home](../README.md)

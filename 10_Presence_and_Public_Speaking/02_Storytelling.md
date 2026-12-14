@@ -84,3 +84,7 @@ Great speakers have 5–10 stories ready to tell anytime. Write yours (bullet po
 - "From that day on..."
 - "Looking back now, I realise..."
 - "And that's why I believe..."
+
+---
+
+[← Back to home](../README.md)

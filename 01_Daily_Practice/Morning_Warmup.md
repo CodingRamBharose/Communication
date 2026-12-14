@@ -52,3 +52,7 @@ Say each line 3 times: slow, medium, fast. Hit every consonant crisply.
 3. 20 seconds humming
 4. "Pa-ta-ka" ×5 fast
 5. Say your first sentence out loud once, then walk in.
+
+---
+
+[← Back to home](../README.md)

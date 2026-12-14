@@ -67,3 +67,7 @@ Fill in one row every day. It takes 1 minute, and it's the best motivation you'l
 | First speech/presentation to a group | |
 | 30-day streak | |
 | 90 days complete | |
+
+---
+
+[← Back to home](../README.md)

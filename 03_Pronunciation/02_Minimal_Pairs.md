@@ -136,3 +136,7 @@
 | bed / bet | eyes / ice |
 | ride / write | lose / loose |
 **Sentence:** "Don't **lose** the **loose** **prize**, whatever the **price**."
+
+---
+
+[← Back to home](../README.md)

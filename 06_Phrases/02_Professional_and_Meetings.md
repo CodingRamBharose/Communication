@@ -119,3 +119,7 @@ Sound polished, confident and leader-like in every meeting, call and email.
 | "Sorry to bother you..." (every time) | "Quick question..." |
 | "I think maybe we could possibly..." | "I suggest we..." |
 | "Does that make sense?" (constantly) | "What are your thoughts?" |
+
+---
+
+[← Back to home](../README.md)

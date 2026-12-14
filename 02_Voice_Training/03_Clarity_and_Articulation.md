@@ -71,3 +71,7 @@ Then half speed. Then normal. Clarity first, speed second.
 - [ ] Am I speaking at a **comfortable pace** (not rushing)?
 - [ ] Is my **jaw moving**, or am I talking through clenched teeth?
 - [ ] Would a stranger understand **every word** on the first listen?
+
+---
+
+[← Back to home](../README.md)

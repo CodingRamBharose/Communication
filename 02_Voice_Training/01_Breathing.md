@@ -86,3 +86,7 @@ Read this aloud. Take a quick, silent belly "sip" of air at every `/`:
 ## Breathing for Nerves (use before any big moment)
 **Box breathing:** In 4, hold 4, out 4, hold 4. Repeat 4 times.
 **Physiological sigh:** Two quick inhales through the nose (one big, one small top-up), then one long exhale through the mouth. 2–3 times. This is one of the fastest ways to calm down.
+
+---
+
+[← Back to home](../README.md)

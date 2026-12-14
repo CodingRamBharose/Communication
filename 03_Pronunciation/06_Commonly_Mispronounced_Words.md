@@ -103,3 +103,7 @@ Make a sentence with 3 words from the list and say it 5 times:
 > "My **colleague** said the **hotel** **suite** was very **comfortable**."
 > "The **plumber** gave me a **receipt** on **Wednesday**."
 > "Our **strategic** **analysis** will **determine** the **hierarchy**."
+
+---
+
+[← Back to home](../README.md)

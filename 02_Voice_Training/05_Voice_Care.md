@@ -32,3 +32,7 @@ You're going to use your voice more than ever. Treat it like an athlete treats t
 3. Lip trills + humming for 2 minutes
 4. Avoid dairy and very cold drinks just before speaking (they can make some people feel phlegmy)
 5. Honey + warm water can feel soothing
+
+---
+
+[← Back to home](../README.md)

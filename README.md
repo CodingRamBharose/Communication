@@ -10,43 +10,96 @@ This folder is your **complete training system**. It is not something to read on
 
 | # | Pillar | What it gives you | Folder |
 |---|--------|-------------------|--------|
-| 1 | **Voice** | A deep, clear, steady, confident voice | `02_Voice_Training` |
-| 2 | **Pronunciation** | People understand you the first time | `03_Pronunciation`, `04_Tongue_Twisters` |
-| 3 | **Vocabulary & Phrases** | The right word at the right moment | `05_Vocabulary`, `06_Phrases` |
-| 4 | **Fluency** | Speaking without freezing, fillers or translating in your head | `07_Grammar_for_Speaking`, `08_Fluency`, `09_Listening` |
-| 5 | **Presence** | Body language, storytelling, confidence: standing out in the room | `10_Presence_and_Public_Speaking` |
+| 1 | **Voice** | A deep, clear, steady, confident voice | [Voice Training](#voice-training) |
+| 2 | **Pronunciation** | People understand you the first time | [Pronunciation](#pronunciation), [Tongue Twisters](#tongue-twisters) |
+| 3 | **Vocabulary & Phrases** | The right word at the right moment | [Vocabulary](#vocabulary), [Phrases](#phrases) |
+| 4 | **Fluency** | Speaking without freezing, fillers or translating in your head | [Grammar](#grammar-for-speaking), [Fluency](#fluency), [Listening](#listening) |
+| 5 | **Presence** | Body language, storytelling, confidence: standing out in the room | [Presence](#presence--public-speaking) |
 
 ---
 
-## Folder Map
-
-```
-Communication/
-├── README.md                     ← You are here
-├── 00_Start_Here/                ← Baseline test + 90-day roadmap (READ FIRST)
-├── 01_Daily_Practice/            ← Your daily routine + 10-min warm-up
-├── 02_Voice_Training/            ← Breathing, deep voice, clarity, projection, voice care
-├── 03_Pronunciation/             ← Sounds, minimal pairs, stress, intonation, connected speech
-├── 04_Tongue_Twisters/           ← 100+ twisters graded Level 1 → Level 5
-├── 05_Vocabulary/                ← 30-day power words, upgrades, phrasal verbs, idioms
-├── 06_Phrases/                   ← Ready-to-use phrases for every situation
-├── 07_Grammar_for_Speaking/      ← The mistakes that make you sound non-fluent
-├── 08_Fluency/                   ← Shadowing, speaking frameworks, 100 impromptu topics
-├── 09_Listening/                 ← What to listen to and how
-├── 10_Presence_and_Public_Speaking/ ← Body language, storytelling, nerves, standing out
-├── 11_Progress_Tracker/          ← Daily log, weekly review, recordings folder
-└── Practice_App/index.html       ← Open in a browser: word of the day, twisters, timer
-```
+## 🎯 [Open the Practice App →](Practice_App/index.html)
+Word of the day with audio, tongue twisters, impromptu topics with a timer, a voice recorder, a filler counter and a guided warm-up.
 
 ---
 
 ## How to Start (Today)
 
-1. **Read** `00_Start_Here/01_Baseline_Test.md` and **record your Day 0 audio/video**. Don't skip this. In 90 days you'll compare against it.
-2. **Read** `00_Start_Here/02_90_Day_Roadmap.md` so you know where you're going.
-3. **Open** `01_Daily_Practice/Daily_Routine.md` and do today's session.
-4. **Log it** in `11_Progress_Tracker/Daily_Log.md`.
-5. **Open** `Practice_App/index.html` in your browser any time you want a quick drill.
+1. **Read** [the Baseline Test](00_Start_Here/01_Baseline_Test.md) and **record your Day 0 audio/video**. Don't skip this. In 90 days you'll compare against it.
+2. **Read** [the 90-Day Roadmap](00_Start_Here/02_90_Day_Roadmap.md) so you know where you're going.
+3. **Open** [the Daily Routine](01_Daily_Practice/Daily_Routine.md) and do today's session.
+4. **Log it** in [the Daily Log](11_Progress_Tracker/Daily_Log.md).
+5. **Open** [the Practice App](Practice_App/index.html) any time you want a quick drill.
+
+---
+
+## Contents
+
+### Start Here
+- [Baseline Test](00_Start_Here/01_Baseline_Test.md): where you are right now
+- [90-Day Roadmap](00_Start_Here/02_90_Day_Roadmap.md): zero to hero, week by week
+
+### Daily Practice
+- [Daily Routine](01_Daily_Practice/Daily_Routine.md): 15, 30 and 60-minute plans
+- [Morning Warm-Up](01_Daily_Practice/Morning_Warmup.md): 10-minute voice warm-up
+
+### Voice Training
+- [Breathing](02_Voice_Training/01_Breathing.md)
+- [Deep, Resonant ("Heavy") Voice](02_Voice_Training/02_Deep_Resonant_Voice.md)
+- [Clarity & Articulation](02_Voice_Training/03_Clarity_and_Articulation.md)
+- [Projection, Pace, Pitch & Pauses](02_Voice_Training/04_Projection_Pace_Pitch_Pauses.md)
+- [Voice Care](02_Voice_Training/05_Voice_Care.md)
+
+### Pronunciation
+- [Sounds: Vowels & Consonants](03_Pronunciation/01_Sounds_Vowels_Consonants.md)
+- [Minimal Pairs](03_Pronunciation/02_Minimal_Pairs.md)
+- [Word Stress](03_Pronunciation/03_Word_Stress.md)
+- [Sentence Stress & Intonation](03_Pronunciation/04_Sentence_Stress_and_Intonation.md)
+- [Connected Speech](03_Pronunciation/05_Connected_Speech.md)
+- [Commonly Mispronounced Words](03_Pronunciation/06_Commonly_Mispronounced_Words.md)
+
+### Tongue Twisters
+- [100 Tongue Twisters, Level 1 → 5](04_Tongue_Twisters/Tongue_Twisters.md)
+
+### Vocabulary
+- [How to Learn Words So They Stick](05_Vocabulary/01_How_to_Learn_Words.md)
+- [30 Days of Power Words](05_Vocabulary/02_Power_Words_30_Days.md)
+- [Upgrade Your Weak Words](05_Vocabulary/03_Upgrade_Weak_Words.md)
+- [100 Phrasal Verbs](05_Vocabulary/04_Phrasal_Verbs.md)
+- [Idioms & Expressions](05_Vocabulary/05_Idioms_and_Expressions.md)
+- [Collocations](05_Vocabulary/06_Collocations.md)
+- [My Word Bank](05_Vocabulary/My_Word_Bank.md)
+
+### Phrases
+- [Everyday Conversation](06_Phrases/01_Everyday_Conversation.md)
+- [Professional & Meetings](06_Phrases/02_Professional_and_Meetings.md)
+- [Opinions, Agreeing & Disagreeing](06_Phrases/03_Opinions_Agree_Disagree.md)
+- [Kill the Fillers: Pauses & Transitions](06_Phrases/04_Fillers_Transitions.md)
+- [Small Talk & Networking](06_Phrases/05_Small_Talk_and_Networking.md)
+- [Interview Phrases](06_Phrases/06_Interview_Phrases.md)
+
+### Grammar for Speaking
+- [Common Mistakes](07_Grammar_for_Speaking/Common_Mistakes.md)
+
+### Fluency
+- [Shadowing](08_Fluency/01_Shadowing.md)
+- [Speaking Frameworks](08_Fluency/02_Speaking_Frameworks.md)
+- [120 Impromptu Topics](08_Fluency/03_Impromptu_Topics.md)
+- [Thinking in English](08_Fluency/04_Thinking_in_English.md)
+
+### Listening
+- [Listening Practice](09_Listening/Listening_Practice.md)
+
+### Presence & Public Speaking
+- [Body Language & Eye Contact](10_Presence_and_Public_Speaking/01_Body_Language_and_Eye_Contact.md)
+- [Storytelling](10_Presence_and_Public_Speaking/02_Storytelling.md)
+- [Stand Out in the Room](10_Presence_and_Public_Speaking/03_Stand_Out_in_the_Room.md)
+- [Handling Nerves](10_Presence_and_Public_Speaking/04_Handling_Nerves.md)
+
+### Progress Tracker
+- [Daily Log](11_Progress_Tracker/Daily_Log.md)
+- [Weekly Review](11_Progress_Tracker/Weekly_Review.md)
+- [Recordings](11_Progress_Tracker/Recordings/README.md)
 
 ---
 

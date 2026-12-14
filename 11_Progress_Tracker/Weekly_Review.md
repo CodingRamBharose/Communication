@@ -51,3 +51,7 @@ What was hardest this week?
 ### 7. Word Bank Review
 - [ ] Reviewed all words from this week
 - [ ] Moved 🟡 words to 🟢 by using them
+
+---
+
+[← Back to home](../README.md)

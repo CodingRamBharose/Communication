@@ -92,3 +92,7 @@ Hum through a drinking straw: slide up and down your range for 2 minutes. This t
 - Pause instead of rushing
 - Hum for 1 minute every morning
 - Stay hydrated
+
+---
+
+[← Back to home](../README.md)

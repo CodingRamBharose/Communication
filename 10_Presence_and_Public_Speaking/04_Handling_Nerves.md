@@ -70,3 +70,7 @@ Confidence is built by **doing slightly scary things repeatedly**. Climb one ste
 - **Celebrate small wins** in your daily log.
 - **Compare yourself only to yesterday's you**, never to others.
 - **Remember:** The audience wants you to succeed. Nobody is hoping you fail.
+
+---
+
+[← Back to home](../README.md)

@@ -36,3 +36,7 @@ When you're speaking and think "how do I say ___ in English?", note it here. **T
 -
 -
 -
+
+---
+
+[← Back to home](../README.md)

@@ -93,3 +93,7 @@ Speak in **chunks of meaning**, with a tiny pause between chunks. Each chunk has
 3. Say 2 lists with ↗ ↗ ↘ pattern.
 4. Read one paragraph using thought groups.
 5. **Shadow** 1 minute of a native speaker, copying their melody exactly (see `08_Fluency/01_Shadowing.md`).
+
+---
+
+[← Back to home](../README.md)

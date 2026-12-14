@@ -129,3 +129,7 @@ Three phases of 30 days each. Each phase builds on the last. Don't rush ahead. *
 - Learn **3 new words per day** from what you read and hear.
 - Join a speaking club or start speaking up in every meeting.
 - Teach someone else what you learned. Teaching makes mastery permanent.
+
+---
+
+[← Back to home](../README.md)

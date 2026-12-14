@@ -133,3 +133,7 @@ Example:
 > "Last month, I **took on** a big project. At first, I **put it off** because I was nervous. But my colleague **backed me up** and we **set up** a plan. We **ran into** a few problems, but we **figured them out**. In the end, we **pulled it off**, and my manager **pointed out** how much I'd grown. I'm **looking forward to** the next challenge. I won't **give up**."
 
 Now tell your own story. Record it.
+
+---
+
+[← Back to home](../README.md)
